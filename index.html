@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>“Miri” Salón | Extensiones de Cabello, Cortes y Estilismo en Santa Ana Nextlalpan</title>
-  <meta name="description" content="Centro de estética y salón de belleza en Santa Ana Nextlalpan, Méx. Especialistas en extensiones de cabello, cortes modernos, estilismo capilar y tratamientos de crecimiento. Atención personalizada por Miriam." />
-  <meta name="keywords" content="Miri Salón, salón de belleza Nextlalpan, extensiones de cabello Santa Ana Nextlalpan, estética en Nextlalpan, cortes de cabello, estilismo capilar, Miriam salón" />
+  <title>“Miri” Salón | Edición Navideña · Extensiones, Cortes y Estilismo en Santa Ana Nextlalpan</title>
+  <meta name="description" content="Celebra la Navidad en “Miri” Salón, Santa Ana Nextlalpan, Méx. Especialistas en extensiones de cabello, cortes modernos, estilismo festivo y tratamientos capilares. Atención personalizada por Miriam." />
+  <meta name="keywords" content="Miri Salón, salón de belleza Nextlalpan, extensiones de cabello Santa Ana Nextlalpan, peinados navideños Nextlalpan, estética en Nextlalpan, cortes de cabello, Miriam salón" />
 
   <!-- Favicon (Imagen Oficial de Miri Salón) -->
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -19,9 +19,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 
-  <!-- Control de Tema Blanco / Oscuro -->
+  <!-- Control de Tema Blanco Invernal / Nochebuena Oscuro -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -46,12 +46,15 @@
           localStorage.setItem("miri-theme", isDark ? "light" : "dark");
         } catch (e) {}
         var txt = document.getElementById("theme-toggle-text");
-        if (txt) txt.textContent = isDark ? "Oscuro" : "Blanco";
+        if (txt) txt.textContent = isDark ? "Nochebuena" : "Invernal";
       };
     })();
   </script>
 </head>
 <body>
+
+  <!-- Canvas de Nieve Navideña Sutil -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Top Announcement Bar -->
   <div class="top-bar">
@@ -66,31 +69,41 @@
         <i data-lucide="map-pin" class="icon-xs"></i>
         <span>Av. 2 de Marzo Mz 024, Central, Santa Ana Nextlalpan, Méx.</span>
       </div>
-      <div class="top-bar-item">
-        <i data-lucide="star" class="icon-xs star-gold"></i>
-        <span><strong>4.9 / 5.0</strong> en Google Maps (21 opiniones)</span>
+      <div class="top-bar-item top-bar-right">
+        <span class="top-rating">
+          <i data-lucide="star" class="icon-xs star-gold"></i>
+          <span><strong>4.9 / 5.0</strong> en Google Maps (21 opiniones)</span>
+        </span>
+        <button class="snow-toggle-btn" id="snow-toggle" type="button" aria-pressed="true" title="Activar o pausar nieve">
+          <i data-lucide="snowflake" class="icon-xs"></i>
+          <span id="snow-toggle-text">Nieve</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Navigation Header -->
+  <!-- Navigation Header + Guirnalda de Luces Navideñas -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#inicio" class="brand-logo" aria-label="Miri Salón Inicio">
-        <img src="logo-miri.jpg" alt="Logotipo oficial de Miri Salón" class="brand-logo-img" />
+        <div class="brand-logo-wrap">
+          <img src="logo-miri.jpg" alt="Logotipo oficial de Miri Salón" class="brand-logo-img" />
+          <span class="brand-holiday-star" aria-hidden="true">✦</span>
+        </div>
         <div class="brand-text">
           <span class="brand-name">“Miri” Salón</span>
-          <span class="brand-tagline">Hair &amp; Beauty Studio</span>
+          <span class="brand-tagline">Especial Navidad · Hair Studio</span>
         </div>
       </a>
 
       <nav class="nav-links" id="nav-links">
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#temporada" class="nav-link nav-link-festive">Navidad</a>
         <a href="#experiencia" class="nav-link">La Experiencia</a>
         <a href="#galeria" class="nav-link">Galería</a>
         <a href="#resenas" class="nav-link">Reseñas</a>
-        <a href="#ubicacion" class="nav-link">Ubicación y Horarios</a>
+        <a href="#ubicacion" class="nav-link">Ubicación</a>
       </nav>
 
       <div class="nav-actions">
@@ -98,12 +111,18 @@
           <i data-lucide="map-pin" class="icon-sm"></i>
           <span>Cómo Llegar</span>
         </a>
-        <button class="theme-toggle" id="theme-toggle" type="button" onclick="window.toggleMiriTheme && window.toggleMiriTheme()" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
-          <!-- Icono Luna (para pasar a oscuro) -->
+
+        <button class="lights-toggle" id="lights-toggle" type="button" aria-label="Cambiar modo de luces navideñas" title="Cambiar modo de luces navideñas">
+          <span class="lights-toggle-dot" aria-hidden="true"></span>
+          <span id="lights-toggle-text">Luces</span>
+        </button>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" onclick="window.toggleMiriTheme && window.toggleMiriTheme()" aria-label="Cambiar entre tema invernal y nochebuena" title="Cambiar tema">
+          <!-- Icono Luna (para pasar a Nochebuena) -->
           <svg class="icon-sm icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
-          <!-- Icono Sol (para pasar a blanco/claro) -->
+          <!-- Icono Sol (para pasar a Invernal claro) -->
           <svg class="icon-sm icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
@@ -115,32 +134,91 @@
             <path d="m6.34 17.66-1.41 1.41"></path>
             <path d="m19.07 4.93-1.41 1.41"></path>
           </svg>
-          <span class="theme-toggle-text" id="theme-toggle-text">Oscuro</span>
+          <span class="theme-toggle-text" id="theme-toggle-text">Nochebuena</span>
         </button>
+
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
           <i data-lucide="menu"></i>
         </button>
       </div>
     </div>
+
+    <!-- Serie de Luces Navideñas Colgantes con Guirnalda de Pino -->
+    <div class="christmas-lights-bar" id="christmas-lights" data-lights-mode="classic" aria-hidden="true">
+      <svg class="lights-garland-svg" viewBox="0 0 1440 34" preserveAspectRatio="none">
+        <!-- Guirnalda de pino verde festiva -->
+        <path d="M0,4 Q60,22 120,5 T240,5 T360,5 T480,5 T600,5 T720,5 T840,5 T960,5 T1080,5 T1200,5 T1320,5 T1440,4" fill="none" stroke="#164A31" stroke-width="7" stroke-linecap="round" opacity="0.92" />
+        <path d="M0,4 Q60,22 120,5 T240,5 T360,5 T480,5 T600,5 T720,5 T840,5 T960,5 T1080,5 T1200,5 T1320,5 T1440,4" fill="none" stroke="#2D7A53" stroke-width="3.2" stroke-dasharray="4 6" stroke-linecap="round" />
+        <!-- Cable eléctrico de la serie -->
+        <path d="M0,3 Q60,24 120,4 T240,4 T360,4 T480,4 T600,4 T720,4 T840,4 T960,4 T1080,4 T1200,4 T1320,4 T1440,3" fill="none" stroke="#0F2D1E" stroke-width="2" />
+      </svg>
+      <ul class="lights-strand">
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-blue"><span><i></i></span></li>
+        <li class="bulb bulb-warm"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-blue"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-warm"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-blue"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-warm"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-blue"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-warm"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-blue"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+        <li class="bulb bulb-red"><span><i></i></span></li>
+        <li class="bulb bulb-green"><span><i></i></span></li>
+        <li class="bulb bulb-gold"><span><i></i></span></li>
+      </ul>
+    </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section Navideño -->
     <section class="hero" id="inicio">
       <div class="hero-bg-decor"></div>
+      <div class="hero-bg-decor hero-bg-decor-2"></div>
+      <div class="hero-bokeh" aria-hidden="true">
+        <span class="bokeh-dot b1"></span>
+        <span class="bokeh-dot b2"></span>
+        <span class="bokeh-dot b3"></span>
+        <span class="bokeh-dot b4"></span>
+        <span class="bokeh-dot b5"></span>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <div class="eyebrow-pill">
-            <i data-lucide="sparkles" class="icon-xs"></i>
-            <span>Centro de Estética &amp; Cuidado Capilar en Nextlalpan</span>
+          <div class="hero-pills-row">
+            <div class="eyebrow-pill">
+              <i data-lucide="sparkles" class="icon-xs"></i>
+              <span>Temporada Navideña · Estética en Nextlalpan</span>
+            </div>
+            <div class="countdown-pill" id="christmas-countdown">
+              <i data-lucide="gift" class="icon-xs"></i>
+              <span id="christmas-countdown-text">Celebra la magia de la Navidad con nosotros</span>
+            </div>
           </div>
 
           <h1 class="hero-title">
-            Realza tu belleza con un cabello <em>radiante, largo y lleno de vida</em>.
+            Brilla esta Navidad con un cabello <em>radiante, largo y lleno de vida</em>.
           </h1>
 
           <p class="hero-description">
-            En <strong>“Miri” Salón</strong> transformamos tu imagen con técnicas profesionales en <strong>extensiones de cabello, cortes de vanguardia y estilismo capilar</strong>. Atención cálida y personalizada por <strong>Miriam</strong> para que tu cabello luzca saludable y espectacular.
+            En <strong>“Miri” Salón</strong> preparamos tu mejor look para tus posadas, cenas navideñas y Año Nuevo con <strong>extensiones de cabello, cortes de vanguardia y estilismo festivo</strong>. Atención cálida y personalizada por <strong>Miriam</strong> para que luzcas espectacular.
           </p>
 
           <div class="hero-cta-group">
@@ -148,9 +226,9 @@
               <i data-lucide="map-pin" class="icon-md"></i>
               <span>Ver Ubicación y Horarios</span>
             </a>
-            <a href="#servicios" class="btn btn-outline btn-lg">
-              <span>Conocer Servicios</span>
-              <i data-lucide="arrow-right" class="icon-sm"></i>
+            <a href="#temporada" class="btn btn-outline btn-lg">
+              <i data-lucide="sparkles" class="icon-sm"></i>
+              <span>Looks de Navidad</span>
             </a>
           </div>
 
@@ -166,17 +244,39 @@
             </div>
             <div class="stat-divider"></div>
             <div class="stat-card">
-              <div class="stat-value">Calidad</div>
-              <div class="stat-label">Cabello saludable y con crecimiento</div>
+              <div class="stat-value">Navidad</div>
+              <div class="stat-label">Brillo, volumen y cuidado capilar</div>
             </div>
           </div>
         </div>
 
         <div class="hero-visual reveal">
+          <!-- Ornamento decorativo navideño superior -->
+          <div class="hero-ornament-cluster" aria-hidden="true">
+            <svg class="pine-sprig" viewBox="0 0 120 70" fill="none">
+              <path d="M10,55 Q50,25 110,18" stroke="#1E523A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M25,44 L18,28 M38,37 L34,18 M55,30 L52,12 M72,25 L73,8 M90,21 L94,6" stroke="#2D6A4F" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M28,44 L40,56 M45,35 L58,47 M64,28 L77,39 M83,23 L96,33" stroke="#1B4332" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="48" cy="34" r="4.5" fill="#B23A48"/>
+              <circle cx="56" cy="39" r="4" fill="#9E2A2B"/>
+              <circle cx="54" cy="31" r="3.5" fill="#D46368"/>
+            </svg>
+            <div class="hanging-bauble bauble-gold">
+              <span class="bauble-string"></span>
+              <span class="bauble-cap"></span>
+              <span class="bauble-sphere"></span>
+            </div>
+            <div class="hanging-bauble bauble-red">
+              <span class="bauble-string"></span>
+              <span class="bauble-cap"></span>
+              <span class="bauble-sphere"></span>
+            </div>
+          </div>
+
           <div class="hero-image-frame">
-            <img 
-              src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" 
-              alt="Estilismo profesional y cuidado capilar en Miri Salón" 
+            <img
+              src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+              alt="Estilismo profesional y cuidado capilar en Miri Salón para esta Navidad"
               class="hero-img-main"
             />
             <div class="floating-card floating-review">
@@ -188,7 +288,7 @@
               <i data-lucide="crown" class="icon-gold"></i>
               <div>
                 <strong>Especialistas en Extensiones</strong>
-                <span>Volumen y largo natural</span>
+                <span>Volumen y largo para tus fiestas</span>
               </div>
             </div>
           </div>
@@ -196,21 +296,39 @@
       </div>
     </section>
 
+    <!-- Ribbon Divisor Festivo -->
+    <div class="holiday-ribbon" aria-hidden="true">
+      <div class="holiday-ribbon-track">
+        <span>✦ Extensiones de Cabello</span>
+        <span>❄ Posadas y Nochebuena</span>
+        <span>✦ Cortes de Crecimiento Sano</span>
+        <span>🎄 Año Nuevo Radiante</span>
+        <span>✦ Ondas Glam &amp; Brushing</span>
+        <span>❄ Santa Ana Nextlalpan</span>
+        <span>✦ Extensiones de Cabello</span>
+        <span>❄ Posadas y Nochebuena</span>
+        <span>✦ Cortes de Crecimiento Sano</span>
+        <span>🎄 Año Nuevo Radiante</span>
+        <span>✦ Ondas Glam &amp; Brushing</span>
+        <span>❄ Santa Ana Nextlalpan</span>
+      </div>
+    </div>
+
     <!-- Specialties / Services Section -->
     <section class="section services-section" id="servicios">
       <div class="container">
         <div class="section-header text-center reveal">
-          <span class="section-subtitle">Nuestras Especialidades</span>
+          <span class="section-subtitle">Nuestras Especialidades de Temporada</span>
           <h2 class="section-title">Servicios de Estilismo Capilar</h2>
           <p class="section-desc">
-            Cada servicio incluye atención dedicada para cuidar la salud de tu fibra capilar y lograr el estilo que deseas. Visítanos directamente en nuestra sucursal en Santa Ana Nextlalpan.
+            Cada servicio incluye atención dedicada para cuidar la salud de tu fibra capilar y lograr el estilo que deseas en estas fiestas. Visítanos directamente en nuestra sucursal en Santa Ana Nextlalpan.
           </p>
         </div>
 
         <div class="services-grid">
           <!-- Service 1: Extensiones de Cabello -->
           <article class="service-card featured-service reveal">
-            <div class="service-tag">Servicio Estrella</div>
+            <div class="service-tag">Estrella Navideña</div>
             <div class="service-img-wrap">
               <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Extensiones de Cabello en Miri Salón" loading="lazy" />
             </div>
@@ -261,6 +379,7 @@
 
           <!-- Service 3: Estilismo, Peinado y Moldeado -->
           <article class="service-card reveal">
+            <div class="service-tag service-tag-emerald">Ideal para Posadas</div>
             <div class="service-img-wrap">
               <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Estilismo capilar, planchado y ondas" loading="lazy" />
             </div>
@@ -270,11 +389,11 @@
               </div>
               <h3 class="service-title">Estilismo, Alaciado &amp; Peinados</h3>
               <p class="service-text">
-                Moldeado profesional para el día a día o para tus eventos especiales. Brushing con volumen, ondas suaves de salón, planchado exprés con protección térmica y peinados elegantes.
+                Moldeado profesional para el día a día o para tus posadas y cenas decembrinas. Brushing con volumen, ondas suaves de salón, planchado exprés con protección térmica y peinados elegantes.
               </p>
               <ul class="service-features">
                 <li><i data-lucide="check" class="icon-xs"></i> Ondas de sirena, glam y alaciados</li>
-                <li><i data-lucide="check" class="icon-xs"></i> Peinados para eventos y fiestas</li>
+                <li><i data-lucide="check" class="icon-xs"></i> Peinados para posadas y fiestas</li>
                 <li><i data-lucide="check" class="icon-xs"></i> Acabado brillante y duradero</li>
               </ul>
               <a href="#ubicacion" class="btn btn-secondary btn-full">
@@ -295,10 +414,10 @@
               </div>
               <h3 class="service-title">Tratamientos &amp; Cuidado Capilar</h3>
               <p class="service-text">
-                Devuélvele la sedosidad, fuerza y brillo a tu cabello. Nutrición profunda, hidratación intensiva, control de frizz y aplicación de color para mantener tu melena impecable.
+                Protege tu melena del clima invernal y devuélvele la sedosidad, fuerza y brillo. Nutrición profunda, hidratación intensiva, control de frizz y color para lucir impecable.
               </p>
               <ul class="service-features">
-                <li><i data-lucide="check" class="icon-xs"></i> Hidratación y reparación capilar</li>
+                <li><i data-lucide="check" class="icon-xs"></i> Hidratación y reparación invernal</li>
                 <li><i data-lucide="check" class="icon-xs"></i> Baño de color y retoque de raíz</li>
                 <li><i data-lucide="check" class="icon-xs"></i> Sellado de puntas y brillo espejo</li>
               </ul>
@@ -312,6 +431,75 @@
       </div>
     </section>
 
+    <!-- Nueva Sección: Especial de Navidad y Año Nuevo -->
+    <section class="section holiday-looks-section" id="temporada">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-subtitle">Edición Festiva Diciembre</span>
+          <h2 class="section-title">Looks para Posadas, Navidad y Año Nuevo</h2>
+          <p class="section-desc">
+            Inspírate para tus reuniones decembrinas. En “Miri” Salón cuidamos cada detalle para que tu peinado, corte o extensiones sean el centro de atención bajo las luces de Navidad.
+          </p>
+        </div>
+
+        <div class="holiday-cards-grid">
+          <article class="holiday-look-card reveal">
+            <div class="ornament-badge" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <span class="holiday-occasion">Para tus Posadas</span>
+            <h3>Ondas Glam &amp; Brushing con Volumen</h3>
+            <p>
+              Movimiento ligero, puntas estilizadas y fijación suave con brillo natural para lucir increíble toda la noche sin perder frescura.
+            </p>
+            <div class="holiday-card-footer">
+              <span><i data-lucide="clock" class="icon-xs"></i> Lun – Sáb · 9:00 a.m. a 5:00 p.m.</span>
+            </div>
+          </article>
+
+          <article class="holiday-look-card holiday-look-featured reveal">
+            <div class="ornament-badge" aria-hidden="true">
+              <i data-lucide="crown"></i>
+            </div>
+            <span class="holiday-occasion">Nochebuena &amp; Cena</span>
+            <h3>Melena Larga con Extensiones</h3>
+            <p>
+              Transforma tu imagen antes de Navidad con extensiones integradas a tu tono y textura. Largo de impacto y caída natural para tus fotos en familia.
+            </p>
+            <div class="holiday-card-footer">
+              <span><i data-lucide="star" class="icon-xs"></i> Especialidad de Miriam</span>
+            </div>
+          </article>
+
+          <article class="holiday-look-card reveal">
+            <div class="ornament-badge" aria-hidden="true">
+              <i data-lucide="snowflake"></i>
+            </div>
+            <span class="holiday-occasion">Año Nuevo Renovado</span>
+            <h3>Corte Renovador &amp; Brillo Espejo</h3>
+            <p>
+              Despide el año eliminando puntas abiertas con un corte terapéutico e hidratación profunda contra el frío, estimulando el crecimiento sano.
+            </p>
+            <div class="holiday-card-footer">
+              <span><i data-lucide="heart" class="icon-xs"></i> Fibra capilar protegida</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="holiday-cta-banner reveal">
+          <div class="holiday-cta-copy">
+            <span class="holiday-cta-tag">✨ Temporada de Fiestas</span>
+            <h3>¿Lista para estrenar look esta Navidad en Santa Ana Nextlalpan?</h3>
+            <p>Te esperamos directamente en Av. 2 de Marzo Mz 024, Colonia Central. Llega temprano para alcanzar lugar antes de tus posadas.</p>
+          </div>
+          <a href="#ubicacion" class="btn btn-gold btn-lg">
+            <i data-lucide="navigation" class="icon-sm"></i>
+            <span>Ver Horario y Mapa</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- About / Experience Section -->
     <section class="section experience-section" id="experiencia">
       <div class="container experience-grid">
@@ -319,16 +507,16 @@
           <div class="exp-img-primary">
             <img src="logo-miri.jpg" alt="Imagen oficial de Miri Salón en Santa Ana Nextlalpan" />
             <span class="img-caption-badge">
-              <i data-lucide="sparkles" class="icon-xs"></i> Identidad Oficial · Santa Ana Nextlalpan
+              <i data-lucide="sparkles" class="icon-xs"></i> Navidad en “Miri” Salón · Nextlalpan
             </span>
           </div>
         </div>
 
         <div class="experience-content reveal">
           <span class="section-subtitle">El Toque de Miriam</span>
-          <h2 class="section-title">Más que un salón, un espacio dedicado a consentirte</h2>
+          <h2 class="section-title">Más que un salón, un espacio cálido para consentirte</h2>
           <p class="experience-lead">
-            En <strong>“Miri” Salón</strong> creemos que cada cabellera es única. Nuestro compromiso es brindarte un trato amable, honesto y detallista desde el primer momento en que cruzas la puerta.
+            En <strong>“Miri” Salón</strong> creemos que cada cabellera es única. En esta época navideña y todo el año, nuestro compromiso es brindarte un trato amable, honesto y detallista desde el momento en que cruzas la puerta.
           </p>
 
           <div class="pillars-list">
@@ -373,7 +561,7 @@
           <span class="section-subtitle">Inspiración &amp; Estilo</span>
           <h2 class="section-title">El Arte del Cabello Perfecto</h2>
           <p class="section-desc">
-            Desde extensiones con volumen espectacular hasta cortes frescos y estilismo luminoso.
+            Desde extensiones con volumen espectacular hasta cortes frescos y estilismo luminoso para brillar en estas fiestas.
           </p>
         </div>
 
@@ -534,7 +722,7 @@
           <article class="review-card review-cta-card reveal">
             <i data-lucide="heart" class="icon-lg"></i>
             <h4>¿Ya nos visitaste en “Miri” Salón?</h4>
-            <p>Tu opinión nos ayuda a seguir creciendo y consintiendo tu cabello en Santa Ana Nextlalpan.</p>
+            <p>Tu opinión nos ayuda a seguir creciendo y consintiendo tu cabello esta Navidad en Santa Ana Nextlalpan.</p>
             <a href="https://maps.app.goo.gl/iz6ZrqJktoG5a7Fm6" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
               <span>Ver perfil en Google Maps</span>
               <i data-lucide="external-link" class="icon-xs"></i>
@@ -548,7 +736,7 @@
     <section class="section booking-location-section" id="ubicacion">
       <div class="container">
         <div class="section-header text-center reveal">
-          <span class="section-subtitle">Te Esperamos</span>
+          <span class="section-subtitle">Te Esperamos en Estas Fiestas</span>
           <h2 class="section-title">Ubicación y Horarios de Atención</h2>
           <p class="section-desc">
             Acude directamente a nuestro salón en el centro de Santa Ana Nextlalpan. Te atenderemos con gusto de lunes a sábado.
@@ -605,14 +793,14 @@
           <!-- Interactive Map Embed -->
           <div class="location-info-col reveal">
             <div class="map-embed-container map-embed-large">
-              <iframe 
+              <iframe
                 title="Mapa de ubicación de Miri Salón en Santa Ana Nextlalpan"
-                src="https://www.google.com/maps?q=19.7391092,-99.0753732&hl=es-419&z=17&output=embed" 
-                width="100%" 
-                height="480" 
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy" 
+                src="https://www.google.com/maps?q=19.7391092,-99.0753732&hl=es-419&z=17&output=embed"
+                width="100%"
+                height="480"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
             </div>
@@ -622,19 +810,38 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer Navideño -->
   <footer class="footer">
+    <div class="footer-festive-lights" aria-hidden="true">
+      <span class="f-bulb f-red"></span>
+      <span class="f-bulb f-gold"></span>
+      <span class="f-bulb f-green"></span>
+      <span class="f-bulb f-blue"></span>
+      <span class="f-bulb f-warm"></span>
+      <span class="f-bulb f-red"></span>
+      <span class="f-bulb f-gold"></span>
+      <span class="f-bulb f-green"></span>
+      <span class="f-bulb f-blue"></span>
+      <span class="f-bulb f-warm"></span>
+      <span class="f-bulb f-red"></span>
+      <span class="f-bulb f-gold"></span>
+      <span class="f-bulb f-green"></span>
+      <span class="f-bulb f-blue"></span>
+      <span class="f-bulb f-red"></span>
+      <span class="f-bulb f-gold"></span>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#inicio" class="brand-logo">
           <img src="logo-miri.jpg" alt="Logotipo oficial de Miri Salón" class="brand-logo-img" />
           <div class="brand-text">
             <span class="brand-name">“Miri” Salón</span>
-            <span class="brand-tagline">Hair &amp; Beauty Studio</span>
+            <span class="brand-tagline">Especial Navidad · Hair Studio</span>
           </div>
         </a>
         <p class="footer-bio">
-          Centro de estética especializado en extensiones de cabello, cortes modernos y estilismo capilar en Santa Ana Nextlalpan, Estado de México.
+          Centro de estética especializado en extensiones de cabello, cortes modernos y estilismo capilar en Santa Ana Nextlalpan, Estado de México. ¡Felices Fiestas!
         </p>
       </div>
 
@@ -643,6 +850,7 @@
         <ul>
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#servicios">Servicios Capilares</a></li>
+          <li><a href="#temporada">Looks de Navidad</a></li>
           <li><a href="#experiencia">La Experiencia</a></li>
           <li><a href="#resenas">Opiniones de Clientes</a></li>
           <li><a href="#ubicacion">Ubicación y Horarios</a></li>
@@ -662,10 +870,10 @@
 
     <div class="container footer-bottom">
       <p>&copy; <span id="current-year">2026</span> “Miri” Salón. Todos los derechos reservados.</p>
-      <p>Santa Ana Nextlalpan, Estado de México.</p>
+      <p>Felices Fiestas · Santa Ana Nextlalpan, Estado de México.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
