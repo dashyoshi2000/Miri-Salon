@@ -19,7 +19,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 
   <!-- Control de Tema Blanco Invernal / Nochebuena Oscuro -->
   <script>
@@ -111,6 +111,16 @@
           <i data-lucide="map-pin" class="icon-sm"></i>
           <span>Cómo Llegar</span>
         </a>
+
+        <button class="music-nav-toggle" id="music-nav-toggle" type="button" aria-label="Reproducir o detener música navideña" title="Música navideña: Play / Stop">
+          <svg class="icon-xs icon-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg class="icon-xs icon-stop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          </svg>
+          <span id="music-nav-text">Play</span>
+        </button>
 
         <button class="lights-toggle" id="lights-toggle" type="button" aria-label="Cambiar modo de luces navideñas" title="Cambiar modo de luces navideñas">
           <span class="lights-toggle-dot" aria-hidden="true"></span>
@@ -874,6 +884,27 @@
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <!-- Reproductor Flotante de Música Navideña -->
+  <audio id="christmas-audio" src="jingle-bell-rock.mp3" preload="auto" autoplay loop></audio>
+
+  <button class="music-floating-player" id="music-floating-btn" type="button" aria-label="Reproducir o detener música navideña" title="Play / Stop música navideña">
+    <span class="music-fab-icon" aria-hidden="true">
+      <svg class="icon-sm icon-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+      <svg class="icon-sm icon-stop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+      </svg>
+    </span>
+    <span class="music-fab-meta">
+      <span class="music-fab-title">Jingle Bell Rock</span>
+      <span class="music-fab-state" id="music-floating-state">Play · Música Navideña</span>
+    </span>
+    <span class="music-eq" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+  </button>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -286,6 +286,108 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================================
+  // 1e. Música Navideña (Autoplay al abrir + Botón Play / Stop)
+  // ==========================================================================
+  const christmasAudio = document.getElementById("christmas-audio");
+  const musicNavBtn = document.getElementById("music-nav-toggle");
+  const musicNavText = document.getElementById("music-nav-text");
+  const musicFloatBtn = document.getElementById("music-floating-btn");
+  const musicFloatState = document.getElementById("music-floating-state");
+
+  if (christmasAudio) {
+    christmasAudio.volume = 0.55;
+    let userStopped = false;
+    let waitingFirstGesture = false;
+
+    const syncMusicUI = (playing) => {
+      if (musicNavBtn) {
+        musicNavBtn.classList.toggle("is-playing", playing);
+        musicNavBtn.setAttribute("aria-pressed", String(playing));
+      }
+      if (musicNavText) {
+        musicNavText.textContent = playing ? "Stop" : "Play";
+      }
+      if (musicFloatBtn) {
+        musicFloatBtn.classList.toggle("is-playing", playing);
+        musicFloatBtn.setAttribute("aria-pressed", String(playing));
+      }
+      if (musicFloatState) {
+        musicFloatState.textContent = playing
+          ? "Stop · Reproduciendo"
+          : "Play · Música Navideña";
+      }
+    };
+
+    const removeGestureListeners = () => {
+      if (!waitingFirstGesture) return;
+      waitingFirstGesture = false;
+      document.removeEventListener("pointerdown", handleFirstGesture);
+      document.removeEventListener("keydown", handleFirstGesture);
+    };
+
+    const handleFirstGesture = (e) => {
+      if (userStopped) {
+        removeGestureListeners();
+        return;
+      }
+      const clickedMusicBtn =
+        (musicNavBtn && musicNavBtn.contains(e.target)) ||
+        (musicFloatBtn && musicFloatBtn.contains(e.target));
+      if (clickedMusicBtn) return;
+
+      removeGestureListeners();
+      startMusic();
+    };
+
+    const startMusic = () => {
+      const playPromise = christmasAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            syncMusicUI(true);
+            removeGestureListeners();
+          })
+          .catch(() => {
+            syncMusicUI(false);
+            if (!userStopped && !waitingFirstGesture) {
+              waitingFirstGesture = true;
+              document.addEventListener("pointerdown", handleFirstGesture);
+              document.addEventListener("keydown", handleFirstGesture);
+            }
+          });
+      } else {
+        syncMusicUI(!christmasAudio.paused);
+      }
+    };
+
+    const stopMusic = () => {
+      userStopped = true;
+      removeGestureListeners();
+      christmasAudio.pause();
+      christmasAudio.currentTime = 0;
+      syncMusicUI(false);
+    };
+
+    const toggleMusic = () => {
+      if (!christmasAudio.paused) {
+        stopMusic();
+      } else {
+        userStopped = false;
+        startMusic();
+      }
+    };
+
+    if (musicNavBtn) musicNavBtn.addEventListener("click", toggleMusic);
+    if (musicFloatBtn) musicFloatBtn.addEventListener("click", toggleMusic);
+
+    christmasAudio.addEventListener("play", () => syncMusicUI(true));
+    christmasAudio.addEventListener("pause", () => syncMusicUI(false));
+
+    // Intentar reproducir automáticamente al abrir la página
+    startMusic();
+  }
+
+  // ==========================================================================
   // 2. Cuenta Regresiva Navideña Dinámica
   // ==========================================================================
   const updateChristmasCountdown = () => {

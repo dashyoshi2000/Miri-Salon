@@ -120,6 +120,8 @@ body,
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 112px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -127,8 +129,29 @@ body {
   background-color: var(--bg-cream);
   color: var(--text-body);
   line-height: 1.65;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+main,
+section,
+.top-bar,
+.footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero-grid > *,
+.experience-grid > *,
+.booking-location-grid > *,
+.holiday-cards-grid > *,
+.services-grid > *,
+.reviews-grid > *,
+.footer-grid > *,
+.contact-detail-item > div:last-child {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4 {
@@ -397,6 +420,50 @@ ul {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+/* Botón de Música Navideña (Play / Stop) en Navbar */
+.music-nav-toggle {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--rose-primary);
+  background: var(--bg-card);
+  color: var(--rose-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.music-nav-toggle:hover {
+  background: var(--rose-primary);
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+.music-nav-toggle .icon-stop {
+  display: none;
+}
+
+.music-nav-toggle.is-playing {
+  background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+  color: #FFF;
+  border-color: var(--gold-light);
+  box-shadow: 0 6px 18px rgba(166, 52, 66, 0.35);
+}
+
+.music-nav-toggle.is-playing .icon-play {
+  display: none;
+}
+
+.music-nav-toggle.is-playing .icon-stop {
+  display: block;
 }
 
 /* Botón de Luces Navideñas */
@@ -1133,7 +1200,7 @@ ul {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 26px;
 }
 
@@ -1587,7 +1654,7 @@ ul {
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 24px;
 }
 
@@ -1927,6 +1994,115 @@ ul {
 }
 
 /* ==========================================================================
+   Reproductor Flotante Navideño (Play / Stop)
+   ========================================================================== */
+.music-floating-player {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text-dark);
+  border: 1.5px solid var(--gold-accent);
+  box-shadow: var(--shadow-lg), 0 0 24px rgba(199, 150, 69, 0.22);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+}
+
+.music-floating-player:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg), 0 0 28px rgba(166, 52, 66, 0.3);
+}
+
+.music-fab-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(166, 52, 66, 0.35);
+}
+
+.music-floating-player .icon-stop {
+  display: none;
+}
+
+.music-floating-player.is-playing .icon-play {
+  display: none;
+}
+
+.music-floating-player.is-playing .icon-stop {
+  display: block;
+}
+
+.music-floating-player.is-playing .music-fab-icon {
+  background: linear-gradient(135deg, var(--pine-mid), var(--pine-primary));
+  box-shadow: 0 4px 14px rgba(27, 67, 50, 0.45);
+}
+
+.music-fab-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.music-fab-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.music-fab-state {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-eq i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gold-accent);
+  transition: height 0.25s ease;
+}
+
+.music-floating-player.is-playing .music-eq i:nth-child(1) {
+  animation: eqPulse 0.85s ease-in-out infinite;
+}
+
+.music-floating-player.is-playing .music-eq i:nth-child(2) {
+  animation: eqPulse 0.7s ease-in-out infinite 0.2s;
+}
+
+.music-floating-player.is-playing .music-eq i:nth-child(3) {
+  animation: eqPulse 0.95s ease-in-out infinite 0.4s;
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+/* ==========================================================================
    Animations & Responsive
    ========================================================================== */
 .reveal {
@@ -2009,6 +2185,54 @@ ul {
     display: none;
   }
 
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .section-header {
+    margin-bottom: 38px;
+  }
+
+  .nav-container {
+    height: 68px;
+    gap: 8px;
+  }
+
+  .nav-links {
+    top: 68px;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+
+  .brand-logo {
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .brand-logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 1.24rem;
+    white-space: nowrap;
+  }
+
+  .brand-tagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
   .nav-actions .btn {
     display: none;
   }
@@ -2018,13 +2242,55 @@ ul {
   }
 
   .hero {
-    padding-top: 64px;
+    padding: 58px 0 64px;
+  }
+
+  .hero-grid {
+    gap: 36px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 7.6vw, 2.75rem);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-stats {
+    gap: 16px;
+    padding-top: 20px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 420px;
   }
 
   .hero-ornament-cluster {
     left: 10px;
     top: -16px;
-    transform: scale(0.86);
+    transform: scale(0.84);
+  }
+
+  .hero-image-frame {
+    padding: 10px;
+    border-radius: 170px 170px 22px 22px;
+  }
+
+  .hero-img-main {
+    height: 360px;
+    border-radius: 160px 160px 16px 16px;
   }
 
   .floating-review {
@@ -2035,15 +2301,180 @@ ul {
   }
 
   .floating-badge {
-    top: 16px;
+    top: 14px;
     right: 10px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .exp-img-primary img {
+    height: 340px;
+  }
+
+  .reviews-top-banner {
+    padding: 20px 18px;
+  }
+
+  .review-card,
+  .holiday-look-card,
+  .info-card {
+    padding: 22px 18px;
+  }
+
+  .schedule-table li {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .map-embed-container iframe {
+    width: 100%;
+    height: 300px;
   }
 
   .holiday-cta-banner {
-    padding: 26px 22px;
+    padding: 24px 18px;
+    gap: 18px;
+  }
+
+  .holiday-cta-banner .btn {
+    width: 100%;
+  }
+
+  .footer {
+    padding: 56px 0 88px;
   }
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .music-nav-toggle {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  .music-floating-player {
+    bottom: 14px;
+    right: 14px;
+    padding: 8px 14px 8px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bar {
+    font-size: 0.75rem;
+    padding: 8px 0;
+  }
+
+  .top-bar-inner {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .top-bar-item {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .status-badge {
+    font-size: 0.73rem;
+    padding: 3px 10px;
+  }
+
+  /* Botones compactos en barra superior para que nada se corte en celulares */
+  .lights-toggle,
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .lights-toggle span:not(.lights-toggle-dot),
+  .theme-toggle .theme-toggle-text {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 210px;
+    gap: 14px;
+  }
+
+  .gallery-large {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .google-badge-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .floating-review {
+    position: static;
+    margin-top: 12px;
+    max-width: 100%;
+  }
+
+  .floating-badge {
+    top: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-tagline {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .brand-logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .music-nav-toggle {
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+
+  .hero-img-main {
+    height: 300px;
+  }
+
+  .music-floating-player {
+    bottom: 12px;
+    right: 12px;
+    padding: 7px 12px 7px 9px;
+    gap: 8px;
+  }
+
+  .music-fab-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .music-fab-title {
+    font-size: 0.78rem;
+  }
+
+  .music-fab-state {
+    font-size: 0.68rem;
   }
 }
