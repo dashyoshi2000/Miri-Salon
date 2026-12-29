@@ -755,7 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================================
-  // 1e. Música Navideña (Autoplay al abrir + Botón Play / Stop)
+  // 1e. Música Navideña (Control manual Play / Stop, sin autoplay)
   // ==========================================================================
   const christmasAudio = document.getElementById("christmas-audio");
   const musicNavBtn = document.getElementById("music-nav-toggle");
@@ -765,8 +765,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (christmasAudio) {
     christmasAudio.volume = 0.55;
-    let userStopped = false;
-    let waitingFirstGesture = false;
 
     const syncMusicUI = (playing) => {
       if (musicNavBtn) {
@@ -787,51 +785,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    const removeGestureListeners = () => {
-      if (!waitingFirstGesture) return;
-      waitingFirstGesture = false;
-      document.removeEventListener("pointerdown", handleFirstGesture);
-      document.removeEventListener("keydown", handleFirstGesture);
-    };
-
-    const handleFirstGesture = (e) => {
-      if (userStopped) {
-        removeGestureListeners();
-        return;
-      }
-      const clickedMusicBtn =
-        (musicNavBtn && musicNavBtn.contains(e.target)) ||
-        (musicFloatBtn && musicFloatBtn.contains(e.target));
-      if (clickedMusicBtn) return;
-
-      removeGestureListeners();
-      startMusic();
-    };
-
     const startMusic = () => {
       const playPromise = christmasAudio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
-          .then(() => {
-            syncMusicUI(true);
-            removeGestureListeners();
-          })
-          .catch(() => {
-            syncMusicUI(false);
-            if (!userStopped && !waitingFirstGesture) {
-              waitingFirstGesture = true;
-              document.addEventListener("pointerdown", handleFirstGesture);
-              document.addEventListener("keydown", handleFirstGesture);
-            }
-          });
+          .then(() => syncMusicUI(true))
+          .catch(() => syncMusicUI(false));
       } else {
         syncMusicUI(!christmasAudio.paused);
       }
     };
 
     const stopMusic = () => {
-      userStopped = true;
-      removeGestureListeners();
       christmasAudio.pause();
       christmasAudio.currentTime = 0;
       syncMusicUI(false);
@@ -841,7 +806,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!christmasAudio.paused) {
         stopMusic();
       } else {
-        userStopped = false;
         startMusic();
       }
     };
@@ -852,8 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
     christmasAudio.addEventListener("play", () => syncMusicUI(true));
     christmasAudio.addEventListener("pause", () => syncMusicUI(false));
 
-    // Intentar reproducir automáticamente al abrir la página
-    startMusic();
+    syncMusicUI(false);
   }
 
   // ==========================================================================
