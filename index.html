@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>✨ “Miri” Salón ✨</title>
-  <meta name="description" content="Celebra la Navidad en “Miri” Salón, Santa Ana Nextlalpan, Méx. Especialistas en extensiones de cabello, cortes modernos, estilismo festivo y tratamientos capilares. Atención personalizada por Miriam." />
-  <meta name="keywords" content="Miri Salón, salón de belleza Nextlalpan, extensiones de cabello Santa Ana Nextlalpan, peinados navideños Nextlalpan, estética en Nextlalpan, cortes de cabello, Miriam salón" />
+  <meta name="description" content="Celebra Navidad y Año Nuevo 2027 en “Miri” Salón, Santa Ana Nextlalpan, Méx. Especialistas en extensiones de cabello, cortes modernos, estilismo festivo y tratamientos capilares. Atención personalizada por Miriam." />
+  <meta name="keywords" content="Miri Salón, salón de belleza Nextlalpan, extensiones de cabello Santa Ana Nextlalpan, peinados navideños y año nuevo Nextlalpan, estética en Nextlalpan, cortes de cabello, Miriam salón" />
 
   <!-- Favicon (Imagen Oficial de Miri Salón) -->
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -19,7 +19,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 
   <!-- Control de Tema Blanco Invernal / Nochebuena Oscuro -->
   <script>
@@ -55,6 +55,8 @@
 
   <!-- Canvas de Nieve Navideña Sutil -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Canvas de Fuegos Artificiales de Año Nuevo -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
   <!-- Top Announcement Bar -->
   <div class="top-bar">
@@ -78,6 +80,13 @@
           <i data-lucide="snowflake" class="icon-xs"></i>
           <span id="snow-toggle-text">Nieve</span>
         </button>
+        <button class="fireworks-toggle-btn" id="fireworks-toggle" type="button" aria-pressed="true" title="Activar o pausar fuegos artificiales">
+          <svg class="icon-xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <span id="fireworks-toggle-text">Fuegos</span>
+        </button>
       </div>
     </div>
   </div>
@@ -92,7 +101,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-name">“Miri” Salón</span>
-          <span class="brand-tagline">Especial Navidad · Hair Studio</span>
+          <span class="brand-tagline">Navidad &amp; Año Nuevo · Hair Studio</span>
         </div>
       </a>
 
@@ -100,6 +109,7 @@
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#servicios" class="nav-link">Servicios</a>
         <a href="#temporada" class="nav-link nav-link-festive">Navidad</a>
+        <a href="#anio-nuevo" class="nav-link nav-link-newyear">Año Nuevo</a>
         <a href="#experiencia" class="nav-link">La Experiencia</a>
         <a href="#galeria" class="nav-link">Galería</a>
         <a href="#resenas" class="nav-link">Reseñas</a>
@@ -154,7 +164,7 @@
     </div>
 
     <!-- Serie de Luces Navideñas Colgantes con Guirnalda de Pino -->
-    <div class="christmas-lights-bar" id="christmas-lights" data-lights-mode="classic" aria-hidden="true">
+    <div class="christmas-lights-bar" id="christmas-lights" data-lights-mode="newyear" aria-hidden="true">
       <svg class="lights-garland-svg" viewBox="0 0 1440 34" preserveAspectRatio="none">
         <!-- Guirnalda de pino verde festiva -->
         <path d="M0,4 Q60,22 120,5 T240,5 T360,5 T480,5 T600,5 T720,5 T840,5 T960,5 T1080,5 T1200,5 T1320,5 T1440,4" fill="none" stroke="#164A31" stroke-width="7" stroke-linecap="round" opacity="0.92" />
@@ -211,20 +221,24 @@
       </div>
 
       <div class="container hero-grid">
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <div class="hero-pills-row">
             <div class="eyebrow-pill">
               <i data-lucide="sparkles" class="icon-xs"></i>
-              <span>Temporada Navideña · Estética en Nextlalpan</span>
+              <span>Temporada Navideña &amp; Año Nuevo · Nextlalpan</span>
             </div>
             <div class="countdown-pill" id="christmas-countdown">
               <i data-lucide="gift" class="icon-xs"></i>
               <span id="christmas-countdown-text">Celebra la magia de la Navidad con nosotros</span>
             </div>
+            <div class="newyear-pill" id="newyear-countdown">
+              <i data-lucide="party-popper" class="icon-xs"></i>
+              <span id="newyear-countdown-text">Año Nuevo 2027 · Fuegos y Gala</span>
+            </div>
           </div>
 
           <h1 class="hero-title">
-            Brilla esta Navidad con un cabello <em>radiante, largo y lleno de vida</em>.
+            Brilla esta Navidad y recibe el <em>Año Nuevo 2027 radiante, largo y lleno de vida</em>.
           </h1>
 
           <p class="hero-description">
@@ -240,6 +254,13 @@
               <i data-lucide="sparkles" class="icon-sm"></i>
               <span>Looks de Navidad</span>
             </a>
+            <button type="button" id="hero-fireworks-btn" class="btn btn-gold btn-lg">
+              <svg class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Lanzar Fuegos</span>
+            </button>
           </div>
 
           <div class="hero-stats">
@@ -260,7 +281,7 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="hero-visual">
           <!-- Ornamento decorativo navideño superior -->
           <div class="hero-ornament-cluster" aria-hidden="true">
             <svg class="pine-sprig" viewBox="0 0 120 70" fill="none">
@@ -301,6 +322,11 @@
                 <span>Volumen y largo para tus fiestas</span>
               </div>
             </div>
+            <div class="floating-newyear-medallion" aria-label="Feliz Año Nuevo 2027">
+              <span class="medallion-spark">✦</span>
+              <strong id="hero-medallion-year">2027</strong>
+              <span>Feliz Año</span>
+            </div>
           </div>
         </div>
       </div>
@@ -311,14 +337,18 @@
       <div class="holiday-ribbon-track">
         <span>✦ Extensiones de Cabello</span>
         <span>❄ Posadas y Nochebuena</span>
+        <span>🎆 Fuegos Artificiales 2027</span>
         <span>✦ Cortes de Crecimiento Sano</span>
         <span>🎄 Año Nuevo Radiante</span>
+        <span>🥂 Gala de Fin de Año</span>
         <span>✦ Ondas Glam &amp; Brushing</span>
         <span>❄ Santa Ana Nextlalpan</span>
         <span>✦ Extensiones de Cabello</span>
         <span>❄ Posadas y Nochebuena</span>
+        <span>🎆 Fuegos Artificiales 2027</span>
         <span>✦ Cortes de Crecimiento Sano</span>
         <span>🎄 Año Nuevo Radiante</span>
+        <span>🥂 Gala de Fin de Año</span>
         <span>✦ Ondas Glam &amp; Brushing</span>
         <span>❄ Santa Ana Nextlalpan</span>
       </div>
@@ -505,6 +535,130 @@
           <a href="#ubicacion" class="btn btn-gold btn-lg">
             <i data-lucide="navigation" class="icon-sm"></i>
             <span>Ver Horario y Mapa</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Temática: Gala de Año Nuevo 2027 & Fuegos Artificiales -->
+    <section class="section newyear-section" id="anio-nuevo">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-subtitle">Edición Gala · Año Nuevo 2027</span>
+          <h2 class="section-title">Recibe el <span id="ny-title-year">2027</span> con Luz Propia y Fuegos Artificiales</h2>
+          <p class="section-desc">
+            Celebra el cierre de ciclo y estrena un año lleno de brillo, salud capilar y estilo en “Miri” Salón. Activa nuestra salva de pirotecnia o haz clic en cualquier espacio libre para encender el cielo.
+          </p>
+        </div>
+
+        <!-- Panel Interactivo de Cuenta Regresiva & Fuegos Artificiales -->
+        <div class="newyear-gala-panel reveal">
+          <div class="newyear-gala-copy">
+            <span class="newyear-gala-badge">
+              <i data-lucide="sparkles" class="icon-xs"></i>
+              <span id="ny-panel-badge">Cuenta Regresiva Rumbo al 2027</span>
+            </span>
+            <h3 id="ny-panel-heading">¡Prepara tu melena para las 12 campanadas!</h3>
+            <p id="ny-panel-sub">
+              Te acompañamos en cada despedida de año con extensiones de impacto, ondas champagne y cortes que renuevan tu energía.
+            </p>
+            <div class="newyear-panel-actions">
+              <button type="button" class="btn btn-gold btn-lg" id="ny-salvo-btn">
+                <svg class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>Lanzar Gran Salva</span>
+              </button>
+              <button type="button" class="btn btn-ny-ghost btn-lg" id="ny-night-btn">
+                <i data-lucide="moon" class="icon-sm"></i>
+                <span id="ny-night-btn-text">Ver en Noche de Fuegos</span>
+              </button>
+            </div>
+            <p class="newyear-click-hint">
+              <i data-lucide="wand-2" class="icon-xs"></i>
+              <span>Tip: haz clic o toca en cualquier espacio libre de la página para lanzar un fuego artificial hacia ese punto.</span>
+            </p>
+          </div>
+
+          <div class="newyear-countdown-grid" id="ny-countdown-boxes" aria-live="polite">
+            <div class="ny-time-box">
+              <span class="ny-time-value" id="ny-days">00</span>
+              <span class="ny-time-label">Días</span>
+            </div>
+            <div class="ny-time-box">
+              <span class="ny-time-value" id="ny-hours">00</span>
+              <span class="ny-time-label">Horas</span>
+            </div>
+            <div class="ny-time-box">
+              <span class="ny-time-value" id="ny-mins">00</span>
+              <span class="ny-time-label">Minutos</span>
+            </div>
+            <div class="ny-time-box">
+              <span class="ny-time-value" id="ny-secs">00</span>
+              <span class="ny-time-label">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rituales y Estilos de Año Nuevo -->
+        <div class="newyear-cards-grid">
+          <article class="newyear-card reveal">
+            <div class="newyear-card-top">
+              <span class="newyear-step">01</span>
+              <span class="newyear-tag">31 de Diciembre</span>
+            </div>
+            <h3>Brushing Champagne &amp; Ondas Gala</h3>
+            <p>
+              Ondas suaves con movimiento sedoso, volumen en coronilla y acabado espejo diseñado para durar intacto durante tu cena y el brindis de medianoche.
+            </p>
+            <div class="newyear-card-foot">
+              <i data-lucide="sparkles" class="icon-xs"></i>
+              <span>Protección térmica + brillo duradero</span>
+            </div>
+          </article>
+
+          <article class="newyear-card newyear-card-featured reveal">
+            <div class="newyear-card-top">
+              <span class="newyear-step">02</span>
+              <span class="newyear-tag">Propósito 2027</span>
+            </div>
+            <h3>Estrena Melena con Extensiones</h3>
+            <p>
+              Empieza el nuevo año cumpliendo tu deseo de cabello largo y abundante. Integración natural que respeta tu raíz y realza tu rostro en cada fotografía.
+            </p>
+            <div class="newyear-card-foot">
+              <i data-lucide="crown" class="icon-xs"></i>
+              <span>Especialidad estrella de Miriam</span>
+            </div>
+          </article>
+
+          <article class="newyear-card reveal">
+            <div class="newyear-card-top">
+              <span class="newyear-step">03</span>
+              <span class="newyear-tag">Nuevo Comienzo</span>
+            </div>
+            <h3>Corte de Renovación &amp; Fuerza</h3>
+            <p>
+              Cierra el año soltando puntas secas con un corte estratégico e hidratación profunda para que tu cabello crezca más sano y fuerte todo el 2027.
+            </p>
+            <div class="newyear-card-foot">
+              <i data-lucide="scissors" class="icon-xs"></i>
+              <span>Manos que estimulan el crecimiento</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Deseos de Año Nuevo -->
+        <div class="newyear-toast-banner reveal">
+          <div class="newyear-toast-icon" aria-hidden="true">🥂</div>
+          <div class="newyear-toast-copy">
+            <strong>¡Gracias por un año increíble en Santa Ana Nextlalpan!</strong>
+            <p>Miriam y todo el equipo de “Miri” Salón te desean un <span id="ny-wish-year">2027</span> lleno de salud, abundancia y una cabellera espectacular.</p>
+          </div>
+          <a href="#ubicacion" class="btn btn-primary btn-sm">
+            <i data-lucide="map-pin" class="icon-xs"></i>
+            <span>Visítanos</span>
           </a>
         </div>
       </div>
@@ -822,7 +976,7 @@
 
   <!-- Footer Navideño -->
   <footer class="footer">
-    <div class="footer-festive-lights" aria-hidden="true">
+    <div class="footer-festive-lights" id="footer-lights" data-lights-mode="newyear" aria-hidden="true">
       <span class="f-bulb f-red"></span>
       <span class="f-bulb f-gold"></span>
       <span class="f-bulb f-green"></span>
@@ -847,11 +1001,11 @@
           <img src="logo-miri.jpg" alt="Logotipo oficial de Miri Salón" class="brand-logo-img" />
           <div class="brand-text">
             <span class="brand-name">“Miri” Salón</span>
-            <span class="brand-tagline">Especial Navidad · Hair Studio</span>
+            <span class="brand-tagline">Navidad &amp; Año Nuevo · Hair Studio</span>
           </div>
         </a>
         <p class="footer-bio">
-          Centro de estética especializado en extensiones de cabello, cortes modernos y estilismo capilar en Santa Ana Nextlalpan, Estado de México. ¡Felices Fiestas!
+          Centro de estética especializado en extensiones de cabello, cortes modernos y estilismo capilar en Santa Ana Nextlalpan, Estado de México. ¡Felices Fiestas y Próspero Año Nuevo!
         </p>
       </div>
 
@@ -861,6 +1015,7 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#servicios">Servicios Capilares</a></li>
           <li><a href="#temporada">Looks de Navidad</a></li>
+          <li><a href="#anio-nuevo">Año Nuevo 2027</a></li>
           <li><a href="#experiencia">La Experiencia</a></li>
           <li><a href="#resenas">Opiniones de Clientes</a></li>
           <li><a href="#ubicacion">Ubicación y Horarios</a></li>
@@ -880,7 +1035,7 @@
 
     <div class="container footer-bottom">
       <p>&copy; <span id="current-year">2026</span> “Miri” Salón. Todos los derechos reservados.</p>
-      <p>Felices Fiestas · Santa Ana Nextlalpan, Estado de México.</p>
+      <p>Felices Fiestas y Próspero Año Nuevo · Santa Ana Nextlalpan, Estado de México.</p>
     </div>
   </footer>
 
@@ -905,6 +1060,6 @@
     </span>
   </button>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
